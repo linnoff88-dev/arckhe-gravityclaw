@@ -1,49 +1,45 @@
-ï»¿# ê°Å¸Â¦Å¾ Gravity Claw
+[![arckhe-gravityclaw — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-gravityclaw/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# 🦞 Gravity Claw
 
+> Um agente de IA pessoal lean, seguro e totalmente compreendido — construído do zero em TypeScript.
 
-> Um agente de IA pessoal lean, seguro e totalmente compreendido ê¢â¬â construêÂ­do do zero em TypeScript.
-
-**[ê¢â â Acesse o hub de recursos](https://linnoff88-dev.github.io/arckhe-/)** &nbsp;êÂ·&nbsp; **[ê¢â â Feature Store (live)](https://gravity-claw.vercel.app/)**
+**[→ Acesse o hub de recursos](https://linnoff88-dev.github.io/arckhe-gravityclaw/)** &nbsp;·&nbsp; **[→ Feature Store (live)](https://gravity-claw.vercel.app/)**
 
 ---
 
-## O que êÂ©
+## O que é
 
-Gravity Claw êÂ© um **bot Telegram com loop agêÂªntico**, inspirado no projeto OpenClaw mas construêÂ­do do zero ê¢â¬â para que cada linha seja entendida, auditada e sob controle do dono.
+Gravity Claw é um **bot Telegram com loop agêntico**, inspirado no projeto OpenClaw mas construído do zero — para que cada linha seja entendida, auditada e sob controle do dono.
 
-NêÂ£o êÂ© um fork. êâ° uma reimplementaêÂ§êÂ£o deliberada que resolve os problemas estruturais do original:
+Não é um fork. É uma reimplementação deliberada que resolve os problemas estruturais do original:
 
-| Problema no OpenClaw | SoluêÂ§êÂ£o no Gravity Claw |
+| Problema no OpenClaw | Solução no Gravity Claw |
 |---|---|
-| 42.665 instêÂ¢ncias expostas publicamente | Telegram long-polling ê¢â¬â sem portas abertas |
-| 341 community skills maliciosas encontradas | MCP apenas ê¢â¬â processos separados e auditêÂ¡veis |
-| Custos de $500ê¢â¬â$5K/mêÂªs por token | Claude Max ($200 fixo) ou modelos locais |
-| 100K+ linhas que ninguêÂ©m leu | ConstruêÂ­do brick-by-brick, cada linha revisada |
+| 42.665 instâncias expostas publicamente | Telegram long-polling — sem portas abertas |
+| 341 community skills maliciosas encontradas | MCP apenas — processos separados e auditáveis |
+| Custos de $500–$5K/mês por token | Claude Max ($200 fixo) ou modelos locais |
+| 100K+ linhas que ninguém leu | Construído brick-by-brick, cada linha revisada |
 
 ---
 
-## PrincêÂ­pios NêÂ£o-NegociêÂ¡veis
+## Princípios Não-Negociáveis
 
-- **Sem web server / sem portas abertas** ê¢â¬â Telegram long-polling apenas
-- **Whitelist de Telegram ID** ê¢â¬â silenciosamente ignora qualquer outro usuêÂ¡rio
-- **Secrets no `.env` apenas** ê¢â¬â nunca em cêÂ³digo, logs ou arquivos de memêÂ³ria
-- **MCP para integraêÂ§êÂµes** ê¢â¬â nenhum skill file externo nêÂ£o-auditado
-- **Limite de iteraêÂ§êÂµes** no agent loop + confirmaêÂ§êÂ£o para shell commands perigosos
+- **Sem web server / sem portas abertas** — Telegram long-polling apenas
+- **Whitelist de Telegram ID** — silenciosamente ignora qualquer outro usuário
+- **Secrets no `.env` apenas** — nunca em código, logs ou arquivos de memória
+- **MCP para integrações** — nenhum skill file externo não-auditado
+- **Limite de iterações** no agent loop + confirmação para shell commands perigosos
 
 ---
 
 ## Tech Stack
 
-| Pacote | FunêÂ§êÂ£o |
+| Pacote | Função |
 |---|---|
 | `grammy` | Telegram bot framework |
-| `@anthropic-ai/sdk` | LLM primêÂ¡rio (Claude Sonnet 4.6) |
-| `better-sqlite3` + FTS5 | MemêÂ³ria de curto prazo / conversation buffer |
+| `@anthropic-ai/sdk` | LLM primário (Claude Sonnet 4.6) |
+| `better-sqlite3` + FTS5 | Memória de curto prazo / conversation buffer |
 | `openai` SDK | Whisper transcription (STT) |
 | ElevenLabs API | Text-to-speech |
 | `tsx` | Dev runner com hot-reload |
@@ -55,11 +51,11 @@ NêÂ£o êÂ© um fork. êâ° uma reimplementaêÂ§êÂ£o delibe
 
 | Level | Foco | Features |
 |---|---|---|
-| **L1 ê¢â¬â Foundation** | Telegram + Claude + agent loop | Um tool: `get_current_time` |
-| **L2 ê¢â¬â Memory** | SQLite + FTS5 + memory tools | `better-sqlite3`, `soul.md` |
-| **L3 ê¢â¬â Voice** | Whisper in, ElevenLabs out | Notas de voz bidirecionais |
-| **L4 ê¢â¬â Tools** | MCP bridge | Shell, files, Gmail, Notion, GitHub |
-| **L5 ê¢â¬â Heartbeat** | `node-cron` | Briefings diêÂ¡rios, accountability |
+| **L1 — Foundation** | Telegram + Claude + agent loop | Um tool: `get_current_time` |
+| **L2 — Memory** | SQLite + FTS5 + memory tools | `better-sqlite3`, `soul.md` |
+| **L3 — Voice** | Whisper in, ElevenLabs out | Notas de voz bidirecionais |
+| **L4 — Tools** | MCP bridge | Shell, files, Gmail, Notion, GitHub |
+| **L5 — Heartbeat** | `node-cron` | Briefings diários, accountability |
 
 ---
 
@@ -67,34 +63,34 @@ NêÂ£o êÂ© um fork. êâ° uma reimplementaêÂ§êÂ£o delibe
 
 ### Feature Stores Interativas
 
-| Arquivo | DescriêÂ§êÂ£o |
+| Arquivo | Descrição |
 |---|---|
-| [Feature Store ê¢â¬â AntiGravity Edition](doc/gravity-claw-antigravity.html) | Seleciona features ê¢â â gera prompt para o AntiGravity (CLAWS Framework) |
-| [Feature Store ê¢â¬â Claude Code Edition](doc/gravity-claw-claudecode.html) | Seleciona features ê¢â â gera `CLAUDE.md` para o Claude Code CLI |
-| [Feature Store ê¢â¬â Original](doc/gravity-claw.html) | VersêÂ£o original (7 categorias, tema roxo) |
-| [Feature Store ê¢â¬â Vercel Clone](doc/gravity-claw-store.html) | Clone completo do site vercel (11 categorias, tema teal) |
-| [Feature Store (live)](https://gravity-claw.vercel.app/) | VersêÂ£o publicada no Vercel |
+| [Feature Store — AntiGravity Edition](doc/gravity-claw-antigravity.html) | Seleciona features → gera prompt para o AntiGravity (CLAWS Framework) |
+| [Feature Store — Claude Code Edition](doc/gravity-claw-claudecode.html) | Seleciona features → gera `CLAUDE.md` para o Claude Code CLI |
+| [Feature Store — Original](doc/gravity-claw.html) | Versão original (7 categorias, tema roxo) |
+| [Feature Store — Vercel Clone](doc/gravity-claw-store.html) | Clone completo do site vercel (11 categorias, tema teal) |
+| [Feature Store (live)](https://gravity-claw.vercel.app/) | Versão publicada no Vercel |
 
 ### Documentos
 
-| Arquivo | DescriêÂ§êÂ£o |
+| Arquivo | Descrição |
 |---|---|
-| [CLAUDE.md](CLAUDE.md) | InstruêÂ§êÂµes para o Claude Code ao trabalhar neste repo |
-| [Prompt de InicializaêÂ§êÂ£o](doc/gravity-claw-initialisation-prompt.md) | Prompt para colar no AntiGravity e bootstrapar o projeto do zero |
-| [Railway SOP](doc/update-gravity-claw-railway-sop.md) | Procedimento completo de deploy e gestêÂ£o no Railway |
+| [CLAUDE.md](CLAUDE.md) | Instruções para o Claude Code ao trabalhar neste repo |
+| [Prompt de Inicialização](doc/gravity-claw-initialisation-prompt.md) | Prompt para colar no AntiGravity e bootstrapar o projeto do zero |
+| [Railway SOP](doc/update-gravity-claw-railway-sop.md) | Procedimento completo de deploy e gestão no Railway |
 
-### ReferêÂªncia Externa
+### Referência Externa
 
-| Link | DescriêÂ§êÂ£o |
+| Link | Descrição |
 |---|---|
-| [Framework Comparison](https://linnoff88-dev.github.io/arckhe-/doc/framework-comparison-pt.html) | ComparaêÂ§êÂ£o dos 9 frameworks do ecossistema OpenClaw |
+| [Framework Comparison](https://linnoff88-dev.github.io/arckhe-gravityclaw/intelecto/doc/framework-comparison-pt.html) | Comparação dos 9 frameworks do ecossistema OpenClaw |
 
 ---
 
 ## Dev Workflow
 
 ```bash
-# Antes de testar localmente ê¢â¬â evita conflito de instêÂ¢ncias
+# Antes de testar localmente — evita conflito de instâncias
 railway down
 
 # Dev com hot-reload
@@ -108,34 +104,27 @@ railway up --detach
 railway logs --lines 40
 ```
 
-**Startup saudêÂ¡vel:**
+**Startup saudável:**
 ```
-ê¢Åâ¦ Soul loaded (soul.md)
-ê¢Åâ¦ Connected as @your_bot_name
-ê¢Åâ¦ Heartbeat scheduled
-```
-
----
-
-## MemêÂ³ria em 3 Camadas
-
-```
-ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
-ê¢ââ  Tier 1 ê¢â¬â Core Memory           ê¢ââ  soul.md ê¢â â injetado no system prompt
-ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
-ê¢ââ  Tier 2 ê¢â¬â Conversation Buffer   ê¢ââ  SQLite + FTS5 (reseta no Railway deploy)
-ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
-ê¢ââ  Tier 3 ê¢â¬â Semantic Long-Term    ê¢ââ  Supabase + pgvector (persiste sempre)
-ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
+✅ Soul loaded (soul.md)
+✅ Connected as @your_bot_name
+✅ Heartbeat scheduled
 ```
 
 ---
 
-*Parte do ecossistema [OpenClaw](https://openclaw.ai) ê¢â¬â construêÂ­do com o [CLAWS Framework](https://gravity-claw.vercel.app/)*
+## Memória em 3 Camadas
+
+```
+┌─────────────────────────────────┐
+│  Tier 1 — Core Memory           │  soul.md → injetado no system prompt
+├─────────────────────────────────┤
+│  Tier 2 — Conversation Buffer   │  SQLite + FTS5 (reseta no Railway deploy)
+├─────────────────────────────────┤
+│  Tier 3 — Semantic Long-Term    │  Supabase + pgvector (persiste sempre)
+└─────────────────────────────────┘
+```
 
 ---
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+*Parte do ecossistema [OpenClaw](https://openclaw.ai) — construído com o [CLAWS Framework](https://gravity-claw.vercel.app/)*

@@ -186,4 +186,4 @@ O Antidote é um **catálogo do ecossistema**. O Gravity Claw é um **configurad
 
 ---
 
-*Gerado em 2026-02-22 — análise dos repositórios https://github.com/linnoff88-dev/antidote e https://github.com/linnoff88-dev/gravityclaw*
+*Gerado em 2026-02-22 — análise dos repositórios https://github.com/linnoff88-dev/antidote e https://github.com/linnoff88-dev/arckhe-gravityclaw*
