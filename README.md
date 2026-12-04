@@ -83,7 +83,7 @@ Não é um fork. É uma reimplementação deliberada que resolve os problemas es
 
 | Link | Descrição |
 |---|---|
-| [Framework Comparison](https://linnoff88-dev.github.io/arckhe-gravityclaw/intelecto/doc/framework-comparison-pt.html) | Comparação dos 9 frameworks do ecossistema OpenClaw |
+| [Framework Comparison](https://linnoff88-dev.github.io/arckhe-gravityclaw/) | Comparação dos 9 frameworks do ecossistema OpenClaw |
 
 ---
 
