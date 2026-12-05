@@ -1,415 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gravity Claw × AntiGravity — Feature Store</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg:        #081518;
-      --surface:   #0f2328;
-      --surface-2: #112a31;
-      --surface-3: #163540;
-      --border:    #1e4050;
-      --text:      #e2f0ee;
-      --text-muted:#7eb8b0;
-      --text-dim:  #3a6e68;
-      --accent:    #22d3a8;
-      --accent-2:  #5eead4;
-      --accent-3:  #f472b6;
-      --green:     #22d3a8;
-      --orange:    #AA85B1;
-      --red:       #f87171;
-      --cyan:      #67e8f9;
-      --radius:    14px;
-      --radius-sm: 8px;
+<!DOCTYPE html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
-
-    body::before {
-      content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
-      background: radial-gradient(ellipse at 15% 20%, rgba(34,211,168,.08) 0%, transparent 55%),
-                  radial-gradient(ellipse at 85% 80%, rgba(244,114,182,.05) 0%, transparent 55%),
-                  radial-gradient(ellipse at 50% 5%,  rgba(103,232,249,.04) 0%, transparent 50%);
-      animation: bgDrift 18s ease-in-out infinite alternate;
-    }
-    @keyframes bgDrift { to { transform:translate(-2%,-2%); } }
-
-    .grid-bg {
-      position:fixed; inset:0; pointer-events:none; z-index:0;
-      background-image: linear-gradient(rgba(34,211,168,.025) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(34,211,168,.025) 1px, transparent 1px);
-      background-size:56px 56px;
-    }
-
-    .container { max-width:1280px; margin:0 auto; padding:0 28px; position:relative; z-index:1; }
-
-    /* ── Header ── */
-    header {
-      padding:24px 0; border-bottom:1px solid var(--border);
-      position:sticky; top:0; background:rgba(8,21,24,.9); backdrop-filter:blur(12px); z-index:50;
-    }
-    .header-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
-    .logo-area    { display:flex; align-items:center; gap:14px; }
-    .logo-icon {
-      width:44px; height:44px; background:linear-gradient(135deg,var(--accent),var(--accent-3));
-      border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:21px;
-      box-shadow:0 0 28px rgba(34,211,168,.35); animation:pulse 3.5s ease-in-out infinite;
-    }
-    @keyframes pulse { 50% { box-shadow:0 0 44px rgba(34,211,168,.55); } }
-    .logo-text h1 {
-      font-size:1.45rem; font-weight:700; letter-spacing:-.02em;
-      background:linear-gradient(135deg,var(--text),var(--accent-2));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    }
-    .logo-text span { font-size:.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em; }
-    .env-badge {
-      padding:5px 12px; background:rgba(34,211,168,.12); border:1px solid rgba(34,211,168,.3);
-      border-radius:20px; font-size:.72rem; font-weight:600; color:var(--accent); letter-spacing:.04em;
-    }
-    .header-stats { display:flex; gap:10px; }
-    .stat-box { text-align:center; padding:7px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); }
-    .stat-box .num { font-family:'JetBrains Mono',monospace; font-size:1.2rem; font-weight:700; color:var(--accent); }
-    .stat-box .lbl { font-size:.62rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; }
-
-    /* ── Hero ── */
-    .hero { text-align:center; padding:68px 0 48px; }
-    .hero h2 { font-size:clamp(1.9rem,5vw,3.3rem); font-weight:800; line-height:1.12; letter-spacing:-.03em; margin-bottom:16px; }
-    .hero h2 .hl { background:linear-gradient(135deg,var(--accent),var(--accent-3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero p { color:var(--text-muted); font-size:1rem; max-width:540px; margin:0 auto 24px; line-height:1.65; }
-    .hero-note {
-      display:inline-flex; align-items:center; gap:8px; padding:8px 18px;
-      background:rgba(34,211,168,.08); border:1px solid rgba(34,211,168,.2); border-radius:20px;
-      font-size:.82rem; color:var(--accent-2);
-    }
-
-    /* ── CLAWS Framework ── */
-    .claws-section { padding:40px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:36px; }
-    .section-label { font-size:.76rem; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
-    .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
-    .claws-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
-    .claws-step {
-      padding:18px 20px; background:var(--surface); border:1px solid var(--border);
-      border-radius:var(--radius); transition:border-color .25s;
-    }
-    .claws-step:hover { border-color:var(--accent); }
-    .claws-letter {
-      font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:700;
-      background:linear-gradient(135deg,var(--accent),var(--accent-3));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;
-    }
-    .claws-step h4 { font-size:.88rem; font-weight:700; margin-bottom:5px; }
-    .claws-step p  { font-size:.76rem; color:var(--text-muted); line-height:1.5; }
-
-    /* ── Filter ── */
-    .filter-wrap {
-      position:sticky; top:81px; z-index:40;
-      background:rgba(8,21,24,.92); backdrop-filter:blur(10px);
-      padding:12px 0; border-bottom:1px solid var(--border); margin-bottom:32px;
-    }
-    .filter-inner { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .search-input {
-      flex:1; min-width:180px; max-width:280px; padding:8px 15px;
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
-      color:var(--text); font-family:'Outfit',sans-serif; font-size:.86rem; outline:none; transition:border-color .2s;
-    }
-    .search-input:focus { border-color:var(--accent); }
-    .search-input::placeholder { color:var(--text-dim); }
-    .cat-btn {
-      padding:7px 13px; background:var(--surface); border:1px solid var(--border); border-radius:20px;
-      color:var(--text-muted); font-family:'Outfit',sans-serif; font-size:.78rem; cursor:pointer; transition:all .2s; white-space:nowrap;
-    }
-    .cat-btn:hover, .cat-btn.active { background:var(--accent); color:#081518; border-color:var(--accent); font-weight:600; }
-
-    /* ── Cards ── */
-    .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; margin-bottom:56px; }
-    .fcard {
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-      overflow:hidden; transition:all .25s; animation:cardIn .4s ease backwards;
-    }
-    @keyframes cardIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
-    .fcard:hover { border-color:var(--accent); box-shadow:0 0 32px rgba(34,211,168,.1); transform:translateY(-2px); }
-    .fcard-head { padding:16px 18px 10px; display:flex; justify-content:space-between; align-items:flex-start; }
-    .fcard-icon { width:38px; height:38px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:19px; }
-    .fcard-badge { padding:3px 9px; font-size:.63rem; font-weight:600; border-radius:20px; text-transform:uppercase; letter-spacing:.06em; }
-    .b-core   { background:rgba(34,211,168,.12); color:var(--accent-2); }
-    .b-msg    { background:rgba(34,211,168,.12); color:var(--accent-2); }
-    .b-voice  { background:rgba(251,191,36,.12);  color:var(--orange); }
-    .b-mem    { background:rgba(103,232,249,.12);  color:var(--cyan); }
-    .b-llm    { background:rgba(244,114,182,.12);  color:var(--accent-3); }
-    .b-tools  { background:rgba(34,211,168,.1);   color:var(--accent); }
-    .b-proact { background:rgba(251,191,36,.12);  color:var(--orange); }
-    .b-sec    { background:rgba(248,113,113,.12); color:var(--red); }
-    .b-arch   { background:rgba(103,232,249,.12);  color:var(--cyan); }
-    .b-cloud  { background:rgba(244,114,182,.12);  color:var(--accent-3); }
-    .b-ux     { background:rgba(34,211,168,.12);  color:var(--accent-2); }
-    .b-why    { background:rgba(248,113,113,.12); color:var(--red); }
-    .fcard-body { padding:0 18px 16px; }
-    .fcard-body h3 { font-size:1.08rem; font-weight:700; margin-bottom:4px; letter-spacing:-.01em; }
-    .fcard-body > p { color:var(--text-muted); font-size:.8rem; line-height:1.55; margin-bottom:12px; }
-    .features { display:flex; flex-direction:column; gap:4px; }
-    .feat {
-      display:flex; align-items:center; gap:9px; padding:7px 10px;
-      background:var(--surface-2); border:1px solid transparent; border-radius:var(--radius-sm);
-      cursor:pointer; transition:all .18s; user-select:none;
-    }
-    .feat:hover { background:var(--surface-3); border-color:var(--border); }
-    .feat.sel  { background:rgba(34,211,168,.1); border-color:var(--accent); }
-    .feat-check {
-      width:16px; height:16px; border-radius:3px; border:2px solid var(--border);
-      display:flex; align-items:center; justify-content:center;
-      flex-shrink:0; transition:all .18s; font-size:9px; color:transparent;
-    }
-    .feat.sel .feat-check { background:var(--accent); border-color:var(--accent); color:#081518; }
-    .feat-name { font-size:.79rem; font-weight:500; flex:1; }
-    .feat-sub  { font-size:.7rem; color:var(--text-dim); font-style:italic; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px; }
-    .feat-tag  { font-family:'JetBrains Mono',monospace; font-size:.6rem; color:var(--text-dim); background:var(--surface); padding:2px 6px; border-radius:3px; white-space:nowrap; }
-
-    /* ── Why Section ── */
-    .why-section { padding:40px 0; border-top:1px solid var(--border); margin-bottom:40px; }
-    .why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:20px; }
-    .why-card {
-      padding:22px; background:var(--surface); border:1px solid var(--border);
-      border-radius:var(--radius); transition:border-color .25s;
-    }
-    .why-card:hover { border-color:rgba(34,211,168,.4); }
-    .why-card h4 { font-size:.95rem; font-weight:700; margin-bottom:8px; display:flex; align-items:flex-start; gap:8px; }
-    .why-card p  { color:var(--text-muted); font-size:.8rem; line-height:1.6; }
-    .why-stat { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--red); background:rgba(248,113,113,.08); padding:2px 7px; border-radius:4px; margin-top:8px; display:inline-block; }
-    .why-good { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--accent); background:rgba(34,211,168,.08); padding:2px 7px; border-radius:4px; margin-top:8px; display:inline-block; }
-
-    /* ── Basket ── */
-    .basket {
-      position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:100;
-      display:none; align-items:center; gap:10px;
-      background:rgba(15,35,40,.95); border:1px solid var(--border); border-radius:50px;
-      padding:10px 10px 10px 20px; box-shadow:0 8px 40px rgba(0,0,0,.6); backdrop-filter:blur(12px);
-    }
-    .basket.show { display:flex; }
-    .basket-info { font-size:.83rem; color:var(--text-muted); white-space:nowrap; }
-    .basket-info strong { color:var(--accent); font-family:'JetBrains Mono',monospace; }
-    .basket-clear { padding:7px 14px; background:transparent; border:1px solid var(--border); border-radius:20px; color:var(--text-muted); font-family:'Outfit',sans-serif; font-size:.76rem; cursor:pointer; transition:all .2s; }
-    .basket-clear:hover { border-color:var(--red); color:var(--red); }
-    .basket-gen {
-      display:flex; align-items:center; gap:7px; padding:10px 20px;
-      background:linear-gradient(135deg,var(--accent),#14b8a6); color:#081518;
-      border:none; border-radius:24px; font-family:'Outfit',sans-serif; font-size:.87rem; font-weight:700;
-      cursor:pointer; transition:all .25s; box-shadow:0 0 20px rgba(34,211,168,.3);
-    }
-    .basket-gen:hover { transform:translateY(-1px); box-shadow:0 0 32px rgba(34,211,168,.5); }
-
-    /* ── Modal ── */
-    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.78); backdrop-filter:blur(8px); z-index:200; display:none; align-items:center; justify-content:center; padding:24px; }
-    .overlay.open { display:flex; }
-    .modal { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); width:100%; max-width:760px; max-height:84vh; display:flex; flex-direction:column; animation:modalIn .28s ease; }
-    @keyframes modalIn { from { opacity:0; transform:scale(.96) translateY(14px); } to { opacity:1; transform:scale(1) translateY(0); } }
-    .modal-head { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
-    .modal-head h3 { font-size:1rem; font-weight:700; display:flex; align-items:center; gap:8px; }
-    .modal-head h3 span { font-size:.7rem; color:var(--accent); background:rgba(34,211,168,.1); padding:2px 8px; border-radius:10px; }
-    .modal-close { width:28px; height:28px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; transition:all .2s; }
-    .modal-close:hover { border-color:var(--red); color:var(--red); }
-    .modal-body { padding:22px; overflow-y:auto; flex:1; }
-    .prompt-out { font-family:'JetBrains Mono',monospace; font-size:.79rem; line-height:1.78; color:var(--text); background:var(--bg); padding:18px; border-radius:var(--radius-sm); border:1px solid var(--border); white-space:pre-wrap; word-break:break-word; }
-    .modal-foot { padding:14px 22px; border-top:1px solid var(--border); display:flex; gap:10px; justify-content:flex-end; }
-    .modal-foot button { padding:9px 18px; border-radius:var(--radius-sm); font-family:'Outfit',sans-serif; font-size:.83rem; font-weight:600; cursor:pointer; transition:all .2s; }
-    .btn-copy   { background:var(--accent); color:#081518; border:none; }
-    .btn-copy:hover { background:var(--accent-2); }
-    .btn-cancel { background:transparent; color:var(--text-muted); border:1px solid var(--border); }
-    .btn-cancel:hover { border-color:var(--text-muted); }
-
-    /* ── Toast ── */
-    .toast { position:fixed; top:22px; right:22px; padding:11px 18px; background:var(--accent); color:#081518; border-radius:var(--radius-sm); font-size:.83rem; font-weight:700; z-index:300; transform:translateY(-12px); opacity:0; transition:all .25s; pointer-events:none; }
-    .toast.show { transform:translateY(0); opacity:1; }
-    .empty { grid-column:1/-1; text-align:center; padding:72px 0; color:var(--text-dim); font-size:1rem; }
-
-    /* ── Footer ── */
-    footer { padding:28px 0; border-top:1px solid var(--border); text-align:center; }
-    footer p { color:var(--text-dim); font-size:.76rem; line-height:1.8; }
-    footer a  { color:var(--accent-2); text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-
-    @media (max-width:640px) {
-      .cards-grid { grid-template-columns:1fr; }
-      .claws-grid { grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); }
-      .basket { width:calc(100% - 32px); border-radius:var(--radius); flex-wrap:wrap; justify-content:center; }
-      .header-stats { gap:6px; }
-      .stat-box { padding:6px 10px; }
-    }
-  </style>
-</head>
-<body>
-<div class="grid-bg"></div>
-<div class="toast" id="toast">✅ Prompt copiado!</div>
-
-<!-- HEADER -->
-<header>
-  <div class="container header-inner">
-    <div class="logo-area">
-      <a href="../index.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;">
-        <div class="logo-icon">🦞</div>
-        <div class="logo-text">
-          <h1>Gravity Claw</h1>
-          <span>Feature Store</span>
-        </div>
-      </a>
-      <span class="env-badge">× AntiGravity</span>
-    </div>
-    <div class="header-stats">
-      <a href="../index.html" style="display:flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--border);border-radius:20px;color:var(--text-muted);font-size:.76rem;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">← Hub</a>
-      <div class="stat-box"><div class="num" id="statTotal">0</div><div class="lbl">Features</div></div>
-      <div class="stat-box"><div class="num" id="statSel">0</div><div class="lbl">Selected</div></div>
-      <div class="stat-box"><div class="num">5</div><div class="lbl">CLAWS Steps</div></div>
-    </div>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <h2>Selecione os recursos.<br><span class="hl">Gere o prompt do AntiGravity.</span></h2>
-    <p>Escolha as features que você quer implementar. Um prompt estruturado para o AntiGravity será gerado — cole e deixe o agente construir brick-by-brick.</p>
-    <div class="hero-note">⚡ Powered by Opus 4.5 planning mode · CLAWS Framework</div>
-  </div>
-</section>
-
-<!-- CLAWS FRAMEWORK -->
-<div class="container">
-  <section class="claws-section">
-    <div class="section-label">The CLAWS Framework</div>
-    <div class="claws-grid">
-      <div class="claws-step">
-        <div class="claws-letter">C</div>
-        <h4>Configure the Brain</h4>
-        <p>Inicializa o loop agêntico com Opus 4.5 em planning mode dentro do AntiGravity. Define system prompt e ferramentas.</p>
-      </div>
-      <div class="claws-step">
-        <div class="claws-letter">L</div>
-        <h4>Listen & Speak</h4>
-        <p>Adiciona transcriçêo de voz (Groq Whisper) e síntese de fala (ElevenLabs) para interaçêo natural por áudio.</p>
-      </div>
-      <div class="claws-step">
-        <div class="claws-letter">A</div>
-        <h4>Attach Memory</h4>
-        <p>Três camadas: Core Memory (system prompt), Conversation Buffer (SQLite) e Long-Term Semantic (Supabase + pgvector).</p>
-      </div>
-      <div class="claws-step">
-        <div class="claws-letter">W</div>
-        <h4>Wire Integrations</h4>
-        <p>Conecta MCP servers para Gmail, Notion, GitHub, Supabase e bancos internos. Nenhum código nêo-auditado.</p>
-      </div>
-      <div class="claws-step">
-        <div class="claws-letter">S</div>
-        <h4>Ship & Scale</h4>
-        <p>Deploy no Railway via Docker. Auto-push do AntiGravity. Heartbeat cron para briefings diários proativos.</p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- FILTER -->
-<div class="filter-wrap">
-  <div class="container filter-inner">
-    <input class="search-input" id="searchInput" type="text" placeholder="🔍 Buscar features…" />
-    <button class="cat-btn active" data-cat="all">All</button>
-    <button class="cat-btn" data-cat="core">🧠 Core</button>
-    <button class="cat-btn" data-cat="messaging">💬 Channels</button>
-    <button class="cat-btn" data-cat="memory">🗄️ Memory</button>
-    <button class="cat-btn" data-cat="voice">🎙️ Voice</button>
-    <button class="cat-btn" data-cat="tools">🔌 Tools</button>
-    <button class="cat-btn" data-cat="security">🛡️ Security</button>
-    <button class="cat-btn" data-cat="deployment">🚀 Deploy</button>
-    <button class="cat-btn" data-cat="architecture">🏗️ Architecture</button>
-    <button class="cat-btn" data-cat="ux">🎨 UX</button>
-    <button class="cat-btn" data-cat="why">🦀 Why</button>
-  </div>
-</div>
-
-<!-- GRID -->
-<div class="container">
-  <div class="section-label" id="sectionLabel">All Features</div>
-  <div class="cards-grid" id="grid"></div>
-</div>
-
-<!-- WHY GRAVITY CLAW -->
-<div class="container">
-  <section class="why-section">
-    <div class="section-label">Por que Gravity Claw?</div>
-    <div class="why-grid">
-      <div class="why-card">
-        <h4>🔧 Você Construiu, Você Entende</h4>
-        <p>Com o OpenClaw você baixou uma ferramenta. Com o Gravity Claw você aprendeu uma habilidade. Você escreveu cada linha com um co-pilot — pode debugar, customizar e estender qualquer coisa.</p>
-      </div>
-      <div class="why-card">
-        <h4>🔒 MCP vs Skills Nêo-Confiáveis</h4>
-        <p>OpenClaw usa community skill files — 341 encontrados maliciosos. Gravity Claw usa MCP, um protocolo padronizado. Nenhum código aleatório, nenhum risco de supply chain.</p>
-        <div class="why-stat">341 skills maliciosas no OpenClaw</div>
-      </div>
-      <div class="why-card">
-        <h4>🌐 Nêo Está na Internet</h4>
-        <p>42.665 instâncias do OpenClaw encontradas expostas online (93,4% com bypass de autenticaçêo). O Gravity Claw fala apenas via Telegram — nêo há nada para hackear.</p>
-        <div class="why-stat">42.665 instâncias expostas</div>
-      </div>
-      <div class="why-card">
-        <h4>💰 $200 Flat, Nêo por Token</h4>
-        <p>Usuários do OpenClaw relatam contas de $500–$5K/mês. Cada heartbeat check = dinheiro. Gravity Claw roda no Claude Max ($200 fixo) ou modelos locais gratuitos.</p>
-        <div class="why-good">Claude Max $200/mês fixo</div>
-      </div>
-      <div class="why-card">
-        <h4>⚡ O Builder É o Demo</h4>
-        <p>Você está construindo um agente de IA dentro de um agente de IA. O AntiGravity é o co-pilot E a plataforma ao mesmo tempo.</p>
-      </div>
-      <div class="why-card">
-        <h4>🖥️ Seus Dados, Sua Máquina</h4>
-        <p>Seu código, memória, API keys e conversas literalmente nunca saem do seu computador. Nêo há nuvem para vazar.</p>
-        <div class="why-good">100% local por padrêo</div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- BASKET -->
-<div class="basket" id="basket">
-  <div class="basket-info"><strong id="basketCount">0</strong> features selecionadas</div>
-  <button class="basket-clear" id="clearBtn">Limpar</button>
-  <button class="basket-gen"   id="genBtn">⚡ Gerar Prompt AntiGravity</button>
-</div>
-
-<!-- MODAL -->
-<div class="overlay" id="overlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>⚡ Prompt para AntiGravity <span>Cole no agente</span></h3>
-      <button class="modal-close" id="modalClose">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="prompt-out" id="promptOut"></div>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-cancel" id="modalCancel">Fechar</button>
-      <button class="btn-copy"   id="copyBtn">📋 Copiar</button>
-    </div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <p>
-      Gravity Claw — Feature Store × AntiGravity Edition<br>
-      Ecossistema <a href="https://openclaw.ai" target="_blank">OpenClaw</a> ·
-      CLAWS Framework ·
-      Deploy em <a href="https://railway.app" target="_blank">Railway</a>
-    </p>
-  </div>
-</footer>
-
-<script>
-const CARDS = [
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Gravity Claw × AntiGravity — Feature Store</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#081518;--surface:#0f2328;--surface-2:#112a31;--surface-3:#163540;--border:#1e4050;--text:#e2f0ee;--text-muted:#7eb8b0;--text-dim:#3a6e68;--accent:#22d3a8;--accent-2:#5eead4;--accent-3:#f472b6;--green:#22d3a8;--orange:#AA85B1;--red:#f87171;--cyan:#67e8f9;--radius:14px;--radius-sm:8px}*{margin:0;padding:0;box-sizing:border-box}body{font-family:Outfit,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 15% 20%,rgba(34,211,168,.08) 0,transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(244,114,182,.05) 0,transparent 55%),radial-gradient(ellipse at 50% 5%,rgba(103,232,249,.04) 0,transparent 50%);animation:bgDrift 18s ease-in-out infinite alternate}@keyframes bgDrift{to{transform:translate(-2%,-2%)}}.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(34,211,168,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,168,.025) 1px,transparent 1px);background-size:56px 56px}.container{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}header{padding:24px 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(8,21,24,.9);backdrop-filter:blur(12px);z-index:50}.header-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}.logo-area{display:flex;align-items:center;gap:14px}.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent-3));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 0 28px rgba(34,211,168,.35);animation:pulse 3.5s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 44px rgba(34,211,168,.55)}}.logo-text h1{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,var(--text),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.logo-text span{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}.env-badge{padding:5px 12px;background:rgba(34,211,168,.12);border:1px solid rgba(34,211,168,.3);border-radius:20px;font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.04em}.header-stats{display:flex;gap:10px}.stat-box{text-align:center;padding:7px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}.stat-box .num{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--accent)}.stat-box .lbl{font-size:.62rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em}.hero{text-align:center;padding:68px 0 48px}.hero h2{font-size:clamp(1.9rem,5vw,3.3rem);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin-bottom:16px}.hero h2 .hl{background:linear-gradient(135deg,var(--accent),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:var(--text-muted);font-size:1rem;max-width:540px;margin:0 auto 24px;line-height:1.65}.hero-note{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(34,211,168,.08);border:1px solid rgba(34,211,168,.2);border-radius:20px;font-size:.82rem;color:var(--accent-2)}.claws-section{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:36px}.section-label{font-size:.76rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px;display:flex;align-items:center;gap:10px}.section-label::after{content:'';flex:1;height:1px;background:var(--border)}.claws-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.claws-step{padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .25s}.claws-step:hover{border-color:var(--accent)}.claws-letter{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}.claws-step h4{font-size:.88rem;font-weight:700;margin-bottom:5px}.claws-step p{font-size:.76rem;color:var(--text-muted);line-height:1.5}.filter-wrap{position:sticky;top:81px;z-index:40;background:rgba(8,21,24,.92);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:32px}.filter-inner{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.search-input{flex:1;min-width:180px;max-width:280px;padding:8px 15px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:Outfit,sans-serif;font-size:.86rem;outline:0;transition:border-color .2s}.search-input:focus{border-color:var(--accent)}.search-input::placeholder{color:var(--text-dim)}.cat-btn{padding:7px 13px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text-muted);font-family:Outfit,sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s;white-space:nowrap}.cat-btn.active,.cat-btn:hover{background:var(--accent);color:#081518;border-color:var(--accent);font-weight:600}.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-bottom:56px}.fcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s;animation:cardIn .4s ease backwards}@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.fcard:hover{border-color:var(--accent);box-shadow:0 0 32px rgba(34,211,168,.1);transform:translateY(-2px)}.fcard-head{padding:16px 18px 10px;display:flex;justify-content:space-between;align-items:flex-start}.fcard-icon{width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:19px}.fcard-badge{padding:3px 9px;font-size:.63rem;font-weight:600;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}.b-core{background:rgba(34,211,168,.12);color:var(--accent-2)}.b-msg{background:rgba(34,211,168,.12);color:var(--accent-2)}.b-voice{background:rgba(251,191,36,.12);color:var(--orange)}.b-mem{background:rgba(103,232,249,.12);color:var(--cyan)}.b-llm{background:rgba(244,114,182,.12);color:var(--accent-3)}.b-tools{background:rgba(34,211,168,.1);color:var(--accent)}.b-proact{background:rgba(251,191,36,.12);color:var(--orange)}.b-sec{background:rgba(248,113,113,.12);color:var(--red)}.b-arch{background:rgba(103,232,249,.12);color:var(--cyan)}.b-cloud{background:rgba(244,114,182,.12);color:var(--accent-3)}.b-ux{background:rgba(34,211,168,.12);color:var(--accent-2)}.b-why{background:rgba(248,113,113,.12);color:var(--red)}.fcard-body{padding:0 18px 16px}.fcard-body h3{font-size:1.08rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}.fcard-body>p{color:var(--text-muted);font-size:.8rem;line-height:1.55;margin-bottom:12px}.features{display:flex;flex-direction:column;gap:4px}.feat{display:flex;align-items:center;gap:9px;padding:7px 10px;background:var(--surface-2);border:1px solid transparent;border-radius:var(--radius-sm);cursor:pointer;transition:all .18s;user-select:none}.feat:hover{background:var(--surface-3);border-color:var(--border)}.feat.sel{background:rgba(34,211,168,.1);border-color:var(--accent)}.feat-check{width:16px;height:16px;border-radius:3px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s;font-size:9px;color:transparent}.feat.sel .feat-check{background:var(--accent);border-color:var(--accent);color:#081518}.feat-name{font-size:.79rem;font-weight:500;flex:1}.feat-sub{font-size:.7rem;color:var(--text-dim);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}.feat-tag{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--text-dim);background:var(--surface);padding:2px 6px;border-radius:3px;white-space:nowrap}.why-section{padding:40px 0;border-top:1px solid var(--border);margin-bottom:40px}.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}.why-card{padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .25s}.why-card:hover{border-color:rgba(34,211,168,.4)}.why-card h4{font-size:.95rem;font-weight:700;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}.why-card p{color:var(--text-muted);font-size:.8rem;line-height:1.6}.why-stat{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--red);background:rgba(248,113,113,.08);padding:2px 7px;border-radius:4px;margin-top:8px;display:inline-block}.why-good{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);background:rgba(34,211,168,.08);padding:2px 7px;border-radius:4px;margin-top:8px;display:inline-block}.basket{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;display:none;align-items:center;gap:10px;background:rgba(15,35,40,.95);border:1px solid var(--border);border-radius:50px;padding:10px 10px 10px 20px;box-shadow:0 8px 40px rgba(0,0,0,.6);backdrop-filter:blur(12px)}.basket.show{display:flex}.basket-info{font-size:.83rem;color:var(--text-muted);white-space:nowrap}.basket-info strong{color:var(--accent);font-family:'JetBrains Mono',monospace}.basket-clear{padding:7px 14px;background:0 0;border:1px solid var(--border);border-radius:20px;color:var(--text-muted);font-family:Outfit,sans-serif;font-size:.76rem;cursor:pointer;transition:all .2s}.basket-clear:hover{border-color:var(--red);color:var(--red)}.basket-gen{display:flex;align-items:center;gap:7px;padding:10px 20px;background:linear-gradient(135deg,var(--accent),#14b8a6);color:#081518;border:none;border-radius:24px;font-family:Outfit,sans-serif;font-size:.87rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 0 20px rgba(34,211,168,.3)}.basket-gen:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(34,211,168,.5)}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}.overlay.open{display:flex}.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);width:100%;max-width:760px;max-height:84vh;display:flex;flex-direction:column;animation:modalIn .28s ease}@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}.modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.modal-head h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:8px}.modal-head h3 span{font-size:.7rem;color:var(--accent);background:rgba(34,211,168,.1);padding:2px 8px;border-radius:10px}.modal-close{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}.modal-close:hover{border-color:var(--red);color:var(--red)}.modal-body{padding:22px;overflow-y:auto;flex:1}.prompt-out{font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.78;color:var(--text);background:var(--bg);padding:18px;border-radius:var(--radius-sm);border:1px solid var(--border);white-space:pre-wrap;word-break:break-word}.modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}.modal-foot button{padding:9px 18px;border-radius:var(--radius-sm);font-family:Outfit,sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;transition:all .2s}.btn-copy{background:var(--accent);color:#081518;border:none}.btn-copy:hover{background:var(--accent-2)}.btn-cancel{background:0 0;color:var(--text-muted);border:1px solid var(--border)}.btn-cancel:hover{border-color:var(--text-muted)}.toast{position:fixed;top:22px;right:22px;padding:11px 18px;background:var(--accent);color:#081518;border-radius:var(--radius-sm);font-size:.83rem;font-weight:700;z-index:300;transform:translateY(-12px);opacity:0;transition:all .25s;pointer-events:none}.toast.show{transform:translateY(0);opacity:1}.empty{grid-column:1/-1;text-align:center;padding:72px 0;color:var(--text-dim);font-size:1rem}footer{padding:28px 0;border-top:1px solid var(--border);text-align:center}footer p{color:var(--text-dim);font-size:.76rem;line-height:1.8}footer a{color:var(--accent-2);text-decoration:none}footer a:hover{text-decoration:underline}@media (max-width:640px){.cards-grid{grid-template-columns:1fr}.claws-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.basket{width:calc(100% - 32px);border-radius:var(--radius);flex-wrap:wrap;justify-content:center}.header-stats{gap:6px}.stat-box{padding:6px 10px}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="grid-bg"></div> <div class="toast" id="toast">✅ Prompt copiado!</div> <header> <div class="container header-inner"> <div class="logo-area"> <a href="../index.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit"> <div class="logo-icon">🦞</div> <div class="logo-text"> <h1>Gravity Claw</h1> <span>Feature Store</span> </div> </a> <span class="env-badge">× AntiGravity</span> </div> <div class="header-stats"> <a href="../index.html" style="display:flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--border);border-radius:20px;color:var(--text-muted);font-size:.76rem;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">← Hub</a> <div class="stat-box"><div class="num" id="statTotal">0</div><div class="lbl">Features</div></div> <div class="stat-box"><div class="num" id="statSel">0</div><div class="lbl">Selected</div></div> <div class="stat-box"><div class="num">5</div><div class="lbl">CLAWS Steps</div></div> </div> </div> </header> <section class="hero"> <div class="container"> <h2>Selecione os recursos.<br><span class="hl">Gere o prompt do AntiGravity.</span></h2> <p>Escolha as features que você quer implementar. Um prompt estruturado para o AntiGravity será gerado — cole e deixe o agente construir brick-by-brick.</p> <div class="hero-note">⚡ Powered by Opus 4.5 planning mode · CLAWS Framework</div> </div> </section> <div class="container"> <section class="claws-section"> <div class="section-label">The CLAWS Framework</div> <div class="claws-grid"> <div class="claws-step"> <div class="claws-letter">C</div> <h4>Configure the Brain</h4> <p>Inicializa o loop agêntico com Opus 4.5 em planning mode dentro do AntiGravity. Define system prompt e ferramentas.</p> </div> <div class="claws-step"> <div class="claws-letter">L</div> <h4>Listen & Speak</h4> <p>Adiciona transcrição de voz (Groq Whisper) e síntese de fala (ElevenLabs) para interação natural por áudio.</p> </div> <div class="claws-step"> <div class="claws-letter">A</div> <h4>Attach Memory</h4> <p>Três camadas: Core Memory (system prompt), Conversation Buffer (SQLite) e Long-Term Semantic (Supabase + pgvector).</p> </div> <div class="claws-step"> <div class="claws-letter">W</div> <h4>Wire Integrations</h4> <p>Conecta MCP servers para Gmail, Notion, GitHub, Supabase e bancos internos. Nenhum código não-auditado.</p> </div> <div class="claws-step"> <div class="claws-letter">S</div> <h4>Ship & Scale</h4> <p>Deploy no Railway via Docker. Auto-push do AntiGravity. Heartbeat cron para briefings diários proativos.</p> </div> </div> </section> </div> <div class="filter-wrap"> <div class="container filter-inner"> <input class="search-input" id="searchInput" placeholder="🔍 Buscar features…"> <button class="cat-btn active" data-cat="all">All</button> <button class="cat-btn" data-cat="core">🧠 Core</button> <button class="cat-btn" data-cat="messaging">💬 Channels</button> <button class="cat-btn" data-cat="memory">🗄️ Memory</button> <button class="cat-btn" data-cat="voice">🎙️ Voice</button> <button class="cat-btn" data-cat="tools">🔌 Tools</button> <button class="cat-btn" data-cat="security">🛡️ Security</button> <button class="cat-btn" data-cat="deployment">🚀 Deploy</button> <button class="cat-btn" data-cat="architecture">🏗️ Architecture</button> <button class="cat-btn" data-cat="ux">🎨 UX</button> <button class="cat-btn" data-cat="why">🦀 Why</button> </div> </div> <div class="container"> <div class="section-label" id="sectionLabel">All Features</div> <div class="cards-grid" id="grid"></div> </div> <div class="container"> <section class="why-section"> <div class="section-label">Por que Gravity Claw?</div> <div class="why-grid"> <div class="why-card"> <h4>🔧 Você Construiu, Você Entende</h4> <p>Com o OpenClaw você baixou uma ferramenta. Com o Gravity Claw você aprendeu uma habilidade. Você escreveu cada linha com um co-pilot — pode debugar, customizar e estender qualquer coisa.</p> </div> <div class="why-card"> <h4>🔒 MCP vs Skills Não-Confiáveis</h4> <p>OpenClaw usa community skill files — 341 encontrados maliciosos. Gravity Claw usa MCP, um protocolo padronizado. Nenhum código aleatório, nenhum risco de supply chain.</p> <div class="why-stat">341 skills maliciosas no OpenClaw</div> </div> <div class="why-card"> <h4>🌐 Não Está na Internet</h4> <p>42.665 instâncias do OpenClaw encontradas expostas online (93,4% com bypass de autenticação). O Gravity Claw fala apenas via Telegram — não há nada para hackear.</p> <div class="why-stat">42.665 instâncias expostas</div> </div> <div class="why-card"> <h4>💰 $200 Flat, Não por Token</h4> <p>Usuários do OpenClaw relatam contas de $500–$5K/mês. Cada heartbeat check = dinheiro. Gravity Claw roda no Claude Max ($200 fixo) ou modelos locais gratuitos.</p> <div class="why-good">Claude Max $200/mês fixo</div> </div> <div class="why-card"> <h4>⚡ O Builder É o Demo</h4> <p>Você está construindo um agente de IA dentro de um agente de IA. O AntiGravity é o co-pilot E a plataforma ao mesmo tempo.</p> </div> <div class="why-card"> <h4>🖥️ Seus Dados, Sua Máquina</h4> <p>Seu código, memória, API keys e conversas literalmente nunca saem do seu computador. Não há nuvem para vazar.</p> <div class="why-good">100% local por padrão</div> </div> </div> </section> </div> <div class="basket" id="basket"> <div class="basket-info"><strong id="basketCount">0</strong> features selecionadas</div> <button class="basket-clear" id="clearBtn">Limpar</button> <button class="basket-gen" id="genBtn">⚡ Gerar Prompt AntiGravity</button> </div> <div class="overlay" id="overlay"> <div class="modal"> <div class="modal-head"> <h3>⚡ Prompt para AntiGravity <span>Cole no agente</span></h3> <button class="modal-close" id="modalClose">×</button> </div> <div class="modal-body"> <div class="prompt-out" id="promptOut"></div> </div> <div class="modal-foot"> <button class="btn-cancel" id="modalCancel">Fechar</button> <button class="btn-copy" id="copyBtn">📋 Copiar</button> </div> </div> </div> <footer> <div class="container"> <p> Gravity Claw — Feature Store × AntiGravity Edition<br> Ecossistema <a href="https://openclaw.ai" target="_blank">OpenClaw</a> · CLAWS Framework · Deploy em <a href="https://railway.app" target="_blank">Railway</a> </p> </div> </footer> <script> const CARDS = [
   {
     id:'core', icon:'🧠', name:'Core Agent Loop', badge:'Core', bc:'b-core', cat:'core',
     desc:'O loop agêntico fundamental. Inicializa o cérebro com Opus 4.5 em planning mode dentro do AntiGravity.',
@@ -425,7 +45,7 @@ const CARDS = [
   },
   {
     id:'messaging', icon:'💬', name:'Communication Channels', badge:'Comms', bc:'b-msg', cat:'messaging',
-    desc:'Interface com Telegram, WhatsApp, Discord e muito mais. APIs sólidas para interaçêo mobile-first.',
+    desc:'Interface com Telegram, WhatsApp, Discord e muito mais. APIs sólidas para interação mobile-first.',
     features:[
       { name:'Telegram Bot (BotFather)',  sub:'canal principal — polling, grupos',     tag:'primary' },
       { name:'WhatsApp (Baileys)',        sub:'textos, fotos, grupos',                 tag:'channel' },
@@ -444,7 +64,7 @@ const CARDS = [
     desc:'Três camadas: Core Memory, Conversation Buffer e Semantic Long-Term. Conta uma vez, lembrado para sempre.',
     features:[
       { name:'Core Memory (System Prompt)',   sub:'personalidade injetada via soul.md',    tag:'tier-1' },
-      { name:'Conversational Buffer Cache',   sub:'histórico SQLite da sessêo',            tag:'tier-2' },
+      { name:'Conversational Buffer Cache',   sub:'histórico SQLite da sessão',            tag:'tier-2' },
       { name:'Semantic Long-Term (Pinecone)', sub:'busca vetorial persistente',            tag:'tier-3' },
       { name:'Supabase + pgvector',           sub:'alternativa cloud à Pinecone',          tag:'tier-3' },
       { name:'Auto Message Vectorization',    sub:'embeds automáticos de cada mensagem',   tag:'embed'  },
@@ -453,7 +73,7 @@ const CARDS = [
       { name:'Multimodal Memory',            sub:'lembra fotos, áudios e vídeos',          tag:'media'  },
       { name:'Self-Evolving Memory',         sub:'memória que melhora com o tempo',        tag:'active' },
       { name:'Markdown Memory Files',        sub:'arquivos legíveis e editáveis por humano',tag:'files' },
-      { name:'Initialization Sequence',      sub:'preload de contexto na inicializaçêo',   tag:'config' },
+      { name:'Initialization Sequence',      sub:'preload de contexto na inicialização',   tag:'config' },
     ]
   },
   {
@@ -462,10 +82,10 @@ const CARDS = [
     features:[
       { name:'Groq Whisper Transcription',    sub:'STT rápido e preciso',                  tag:'STT'     },
       { name:'ElevenLabs Text-to-Speech',     sub:'voz realista e humanizada',              tag:'TTS'     },
-      { name:'Voice Wake & Push-to-Talk',     sub:'ativaçêo por voz tipo Siri',             tag:'trigger' },
+      { name:'Voice Wake & Push-to-Talk',     sub:'ativação por voz tipo Siri',             tag:'trigger' },
       { name:'Telegram Voice Messages',       sub:'envia e recebe notas de voz',            tag:'channel' },
       { name:'Talk Mode',                    sub:'conversa bidirecional por voz',           tag:'duplex'  },
-      { name:'Multi-language Support',       sub:'transcriçêo multilíngue',                tag:'i18n'    },
+      { name:'Multi-language Support',       sub:'transcrição multilíngue',                tag:'i18n'    },
     ]
   },
   {
@@ -489,11 +109,11 @@ const CARDS = [
   },
   {
     id:'security', icon:'🛡️', name:'Security & Privacy', badge:'Security', bc:'b-sec', cat:'security',
-    desc:'Acesso por whitelist, containerizaçêo Docker, dados local-first. Nenhuma porta aberta, nunca.',
+    desc:'Acesso por whitelist, containerização Docker, dados local-first. Nenhuma porta aberta, nunca.',
     features:[
       { name:'Telegram ID Whitelisting',  sub:'só o seu ID recebe resposta',       tag:'auth'    },
       { name:'No Open Ports',            sub:'Telegram long-polling apenas',       tag:'network' },
-      { name:'Docker Containerization',  sub:'sandbox de execuçêo isolado',        tag:'sandbox' },
+      { name:'Docker Containerization',  sub:'sandbox de execução isolado',        tag:'sandbox' },
       { name:'Local-first Data Storage', sub:'dados ficam na sua máquina',         tag:'privacy' },
       { name:'AES-256-GCM Key Encrypt',  sub:'vault criptografado para API keys',  tag:'crypto'  },
       { name:'MCP Validation Checks',    sub:'auditoria dos servidores MCP',       tag:'audit'   },
@@ -519,7 +139,7 @@ const CARDS = [
   },
   {
     id:'architecture', icon:'🏗️', name:'Agent Architecture', badge:'Arch', bc:'b-arch', cat:'architecture',
-    desc:'De agente único a swarms. Componentes plugáveis, mesh workflows e comunicaçêo entre agentes.',
+    desc:'De agente único a swarms. Componentes plugáveis, mesh workflows e comunicação entre agentes.',
     features:[
       { name:'Agentic Tool Loop',        sub:'pensa → age → verifica → itera',    tag:'core'   },
       { name:'Agent Swarms',            sub:'time especializado colaborando',      tag:'multi'  },
@@ -542,11 +162,11 @@ const CARDS = [
   },
   {
     id:'why', icon:'🦀', name:'Why Gravity Claw?', badge:'Why', bc:'b-why', cat:'why',
-    desc:'Cada decisêo arquitetural é uma resposta deliberada a uma falha real do OpenClaw.',
+    desc:'Cada decisão arquitetural é uma resposta deliberada a uma falha real do OpenClaw.',
     features:[
       { name:'Você Construiu, Você Entende', sub:'debug e extend sem medo',              tag:'learn'   },
       { name:'MCP vs Skills Maliciosas',     sub:'341 skills maliciosas no OpenClaw',    tag:'safe'    },
-      { name:'Zero Exposiçêo na Internet',   sub:'42.665 instâncias OpenClaw expostas',  tag:'secure'  },
+      { name:'Zero Exposição na Internet',   sub:'42.665 instâncias OpenClaw expostas',  tag:'secure'  },
       { name:'$200 Flat vs Metered',         sub:'$500–$5K/mês → Claude Max $200 fixo', tag:'cost'    },
       { name:'Builder É o Demo',             sub:'construído dentro do próprio agente',  tag:'dogfood' },
       { name:'Dados Ficam Locais',           sub:'nunca saem do seu computador',         tag:'privacy' },
@@ -665,8 +285,8 @@ document.getElementById('genBtn').addEventListener('click', () => {
   p += `- Whitelist de Telegram ID — ignorar silenciosamente qualquer outro usuário\n`;
   p += `- Secrets APENAS no .env — nunca em código, logs ou arquivos de memória\n`;
   p += `- Limite máximo de iterações no loop agêntico\n`;
-  p += `- Comandos shell perigosos exigem confirmaçêo explícita\n`;
-  p += `- Integrações apenas via MCP — nenhum skill file de terceiro nêo-auditado\n\n`;
+  p += `- Comandos shell perigosos exigem confirmação explícita\n`;
+  p += `- Integrações apenas via MCP — nenhum skill file de terceiro não-auditado\n\n`;
   p += `## Features Selecionadas\n\n`;
 
   for (const [cardName, feats] of Object.entries(grouped)) {
@@ -703,7 +323,45 @@ document.getElementById('copyBtn').addEventListener('click', () => {
   });
 });
 
-render();
-</script>
-</body>
-</html>
+render(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
